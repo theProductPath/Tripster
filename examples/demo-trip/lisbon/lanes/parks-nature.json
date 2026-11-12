@@ -1,0 +1,58 @@
+{
+  "lane": "parks-nature",
+  "segment": "lisbon",
+  "researched_on": "2026-11-12",
+  "places": [
+    {
+      "name": "Jardim da Estrela",
+      "lane": "parks-nature",
+      "kind": "venue",
+      "address": "Praça da Estrela, Lisboa",
+      "neighborhood": "Estrela",
+      "city": "Lisbon",
+      "url": "https://example.org/jardim-da-estrela",
+      "fit": {"score": 0.9, "reason": "Fixture entry: a shaded neighborhood garden.", "for": ["alex"]},
+      "time_needed_min": 45,
+      "best_time": "afternoon",
+      "verification": {"status": "verified", "checked_on": "2026-11-12", "notes": "Fixture data, not a real verification."}
+    },
+    {
+      "name": "Jardim Botânico de Lisboa",
+      "lane": "parks-nature",
+      "kind": "venue",
+      "address": "Rua da Escola Politécnica 56, Lisboa",
+      "neighborhood": "Príncipe Real",
+      "city": "Lisbon",
+      "url": "https://example.org/jardim-botanico",
+      "fit": {"score": 0.85, "reason": "Fixture entry: a botanical garden.", "for": ["alex"]},
+      "time_needed_min": 60,
+      "best_time": "morning",
+      "verification": {"status": "partial", "checked_on": "2026-11-12", "notes": "Fixture data: trip-date hours not confirmed."}
+    },
+    {
+      "name": "Miradouro de São Pedro de Alcântara",
+      "lane": "parks-nature",
+      "kind": "venue",
+      "address": "Rua de São Pedro de Alcântara, Lisboa",
+      "neighborhood": "Bairro Alto",
+      "city": "Lisbon",
+      "url": "https://example.org/miradouro",
+      "fit": {"score": 0.7, "reason": "Fixture entry: a terrace garden with a view.", "for": ["alex"]},
+      "time_needed_min": 20,
+      "best_time": "evening",
+      "verification": {"status": "unverified"}
+    },
+    {
+      "name": "A Garden That Closed",
+      "lane": "parks-nature",
+      "kind": "venue",
+      "address": "Nowhere 1, Lisboa",
+      "neighborhood": "Estrela",
+      "city": "Lisbon",
+      "url": "https://example.org/closed",
+      "fit": {"score": 0.8, "reason": "Fixture entry: should be dropped by merge.", "for": ["alex"]},
+      "verification": {"status": "rejected", "checked_on": "2026-11-12", "notes": "Fixture data: permanently closed."}
+    }
+  ],
+  "observations": ["Fixture data for exercising the scripts. Not research."]
+}

@@ -1,107 +1,92 @@
 # Tripster
 
-A multi-agent travel itinerary planner built on Claude sub-agents. A coordinator orchestrates specialist agents that each research one category of places — calibrated to *your* taste profile — then assembles their findings into a neighborhood-aware, day-by-day itinerary with navigation links and backup options.
+A travel planner built on Claude agents and calibrated to personal taste profiles. You describe what you love; Tripster researches a destination for places that share that character, verifies them, and composes a guide shaped to the kind of trip you are taking.
 
-Tripster is preference-driven: you describe what you love (coffee, food, shops, books, parks, markets, and the qualities that matter to you), and the agents hunt for places in any city that share that DNA.
+Version 2 plans more than short visits. A trip is a sequence of **segments**, each with a **mode**:
 
-## How It Works
+| Mode | Length | What you get |
+|---|---|---|
+| `visit` | 1–3 days | Timed, walkable day plans with alternates |
+| `stay` | A week or more at one base | A verified atlas of places, area dossiers, outing cards sized to your free time, a weekly rhythm, and candidates for your regular spots |
+| `excursion` | 1–3 nights away from a stay | Door-to-door logistics and a compact plan |
+| `open` | Not yet shaped | Two or three ways to structure it, to choose from |
 
-1. The coordinator loads **your** preference profile from `preferences/<your-name>.json`
-2. You provide a city, dates, and pace
-3. Specialist agents research venues one at a time (sequentially, to stay within context limits), calibrated to your taste profile
-4. A geo optimizer clusters results by neighborhood and walkability
-5. The coordinator assembles a day-by-day itinerary with navigation links and "Also Consider" alternates
+A month in one city with weekend trips and a second country afterwards is one trip with several segments.
+
+## How it works
+
+1. **Brief.** Party, segments, dates, bases, and when you are actually free.
+2. **Scout.** One agent per segment establishes what is true on your dates (closures, season, payment, transit), maps the areas that fit, and chooses the research lanes for this destination.
+3. **Research.** One agent per lane, in parallel, each writing candidates to its own file.
+4. **Verify and locate.** A separate agent checks every candidate (exists, open on your dates, is what it claims). A script merges the lanes into an atlas and geocodes it.
+5. **Compose.** The guide for each segment's mode, with walking times computed from real coordinates.
+6. **Publish.** A KML map (one layer per lane, importable into Google My Maps) and a CSV. Richer outputs on request.
+7. **Live and learn.** Check-ins during the trip become proposed edits to your profile, applied only with your approval.
+
+Lanes are chosen per destination, not fixed. `lanes/library.md` holds reusable ones (coffee, vintage, books, markets, trails and so on); the scout adds whatever the destination calls for.
 
 ## Quickstart
 
-1. **Create your profile.** Copy the template and fill it in:
+Requires Claude Code and Python 3.9 or later. No packages to install.
 
-   ```
-   cp preferences/_template.json preferences/<your-name>.json
-   ```
+1. Create a profile: copy `profiles/_template.json` to `profiles/<you>.json` and fill it in. See `profiles/README.md`.
+2. From this folder, ask Claude to plan a trip:
 
-   Edit the new file with your tastes — the more reference places (shops/cafes/restaurants you already love) you add, the better the agents calibrate. See `preferences/README.md` for a field-by-field guide.
+   > Plan two days in Lisbon for me, medium pace.
 
-2. **Plan a trip.** From this project directory, give the coordinator (`prompts/coordinator.md`) a request:
+   > Plan a month in Mexico City for two of us. We work weekdays and can get out for a few hours most afternoons.
 
-   > Plan a 2-day trip to Austin, TX. Medium pace.
+   The `tripster` skill in `.claude/skills/` runs the stages and writes everything to `trips/<slug>/`.
 
-   If multiple profiles exist, name whose trip it is:
+To see the scripts work without planning anything:
 
-   > Plan a trip to London for Jane
+```
+python3 scripts/tripster.py calendar examples/demo-trip
+python3 scripts/tripster.py merge    examples/demo-trip/lisbon
+python3 scripts/tripster.py geocode  examples/demo-trip/lisbon
+python3 scripts/tripster.py near     examples/demo-trip/lisbon --from base --minutes 25
+python3 scripts/tripster.py export   examples/demo-trip/lisbon --all
+```
 
-3. The coordinator dispatches the specialist agents, runs the geo optimizer, and produces a walkable, day-by-day itinerary. Each venue includes a **Website** link and a **Maps & Photos** link (Google Maps listing) for on-the-ground navigation.
-
-## Your Data Stays Local
-
-Your preference profile and any generated trips are **personal** and are **not** committed to this repository. `.gitignore` excludes:
-
-- `preferences/*.json` — every profile **except** `_template.json`
-- `runs/` — generated itineraries and per-agent research (may contain your tastes and personal Notion links)
-- local settings and OS cruft
-
-Only the template profile is committed. Keep your own `preferences/<your-name>.json` locally and it will keep working — it's ignored by git, so your tastes and any private Notion IDs never get pushed.
-
-## Project Structure
+## Layout
 
 ```
 Tripster/
-├── .claude/agents/            # Specialist sub-agent prompts
-│   ├── coffee-finder.md       # Finds specialty coffee shops
-│   ├── restaurant-finder.md   # Finds local restaurants by cuisine
-│   ├── vintage-finder.md      # Finds curated vintage and thrift shops
-│   ├── menswear-finder.md     # Finds heritage / craft menswear shops
-│   ├── bookstore-finder.md    # Finds used, rare, and indie bookstores
-│   ├── lifestyle-finder.md    # Finds artisan and craft lifestyle shops
-│   ├── markets-finder.md      # Finds markets, flea markets, street events
-│   ├── parks-finder.md        # Finds parks, gardens, public squares
-│   └── geo-optimizer.md       # Clusters venues by neighborhood
-├── schemas/                   # JSON schemas for data contracts
-│   ├── context-packet.json    # Input schema for all agents
-│   ├── venue-result.json      # Output schema for specialist agents
-│   └── itinerary.json         # Output schema for the final itinerary
-├── prompts/
-│   └── coordinator.md         # Coordinator orchestration prompt
-├── preferences/               # Preference profiles
-│   ├── _template.json         # Template for new users (the only profile committed)
-│   └── README.md              # How to create and update your profile
-├── examples/                  # Example itinerary outputs
-└── PLAN.md                    # Full implementation plan / design notes
+├── .claude/
+│   ├── skills/tripster/SKILL.md   # The coordinator: stages and rules
+│   └── agents/                    # scout, lane-researcher, verifier
+├── docs/modes.md                  # What each mode produces
+├── lanes/library.md               # Reusable research lanes
+├── schemas/                       # trip-brief.json, place.json
+├── scripts/tripster.py            # calendar, merge, geocode, digest, near, export
+├── profiles/                      # One file per traveler (local, except the template)
+├── examples/demo-trip/            # Small fixture for the scripts
+└── trips/                         # Your trips (local)
+    └── <slug>/
+        ├── brief.json
+        ├── calendar.md
+        ├── journal.jsonl
+        └── <segment>/
+            ├── reality.md, areas.json, lanes.json
+            ├── lanes/<lane>.json
+            ├── atlas.json
+            ├── guide/
+            └── exports/
 ```
 
-`preferences/<your-name>.json` and `runs/` are created as you use the tool and stay local (gitignored).
+## Your data stays local
 
-## Agents
+`.gitignore` excludes `profiles/*.json` (except the template) and `trips/`. Geocoding sends place addresses, and nothing else, to OpenStreetMap's Nominatim service at one request per second.
 
-| Agent | Job | Returns |
-|-------|-----|---------|
-| Coffee Finder | Specialty coffee shops | 8-15 candidates |
-| Restaurant Finder | Local restaurants by cuisine preference | 6-10 candidates |
-| Vintage & Thrift Finder | Curated vintage, thrift, consignment | 6-10 candidates |
-| New Menswear Finder | Japanese denim, heritage workwear, craft menswear | 4-8 candidates |
-| Bookstore Finder | Used, rare, indie bookstores and magazine shops | 4-8 candidates |
-| Lifestyle & Craft Finder | Chocolate, tea, ceramics, stationery, apothecaries | 6-10 candidates |
-| Markets & Events Finder | Outdoor markets, flea markets, street festivals | 4-8 candidates |
-| Parks & Outdoors Finder | Parks, botanical gardens, public squares | 4-8 candidates |
-| Geo Optimizer | Neighborhood clustering and walkability | Walkable daily plans |
+## What changed from version 1
 
-## Preference Profiles
+Version 1 (tag or branch `main` before this release) ran eight fixed category agents and produced a timed day-by-day itinerary. It suited one-to-three-day city visits.
 
-Each profile contains:
-
-- **Tags & notes** — quick labels and detailed descriptions per category
-- **Positive/negative signals** — what to look for and what to avoid
-- **Reference places** — known-good examples the agents use to calibrate their search
-- **Context signals** — universal heuristics across all categories
-
-The richer your profile, the better the results. See `preferences/README.md` for details.
-
-## Optional: Notion Integration
-
-Tripster works entirely with local files, but if you use Notion you can wire in three optional capabilities by adding IDs to your (local) profile:
-
-- **`personal_places_database`** — a Notion database of places you've already bookmarked. The coordinator checks it for the destination city and surfaces your saved spots as high-priority picks.
-- **`tripster_research_database`** — a Notion database that caches every agent's research so future trips to the same city can reuse it (saving time and tokens).
-- **`notion_parent_page_id`** — where generated itineraries are saved as Notion pages for easy mobile reference.
-
-All three are optional and live only in your local profile — none of these IDs are committed to the repo.
+- **Modes.** Stays and excursions are planned as what they are, not as long itineraries.
+- **Lanes replace fixed agents.** Three generic agents (scout, lane researcher, verifier) replace nine category-specific ones, so a mountain weekend or a craft tradition gets its own lane.
+- **Verification is its own pass.** Research no longer grades itself.
+- **Geography is computed.** Coordinates come from a geocoder and walking times from a script, not from model memory.
+- **Agents write files.** Results never pass through the coordinator's context, so research runs in parallel.
+- **Parties.** More than one traveler, each with a profile.
+- **Local files first.** Notion is no longer required for anything.
+- **A learning loop.** Check-ins feed proposed profile edits.

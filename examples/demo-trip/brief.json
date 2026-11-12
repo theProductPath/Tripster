@@ -1,0 +1,41 @@
+{
+  "slug": "demo-trip",
+  "title": "Demo: ten days in Lisbon with a weekend in Sintra",
+  "party": [
+    {"id": "alex", "name": "Alex", "profile": null, "notes": "Fixture only; no profile."}
+  ],
+  "holidays": [
+    {"date": "2027-04-25", "name": "Freedom Day", "note": "public holiday"}
+  ],
+  "segments": [
+    {
+      "id": "lisbon",
+      "mode": "stay",
+      "place": "Lisbon",
+      "country": "Portugal",
+      "country_code": "pt",
+      "start": "2027-04-16",
+      "end": "2027-04-26",
+      "base": {"label": "Apartment near Praça Luís de Camões (approximate)", "lat": 38.7107, "lng": -9.1436, "status": "tentative"},
+      "availability": {"weekdays": "Free from 3pm", "weekends": "Free"}
+    },
+    {
+      "id": "sintra",
+      "mode": "excursion",
+      "place": "Sintra",
+      "country": "Portugal",
+      "country_code": "pt",
+      "parent": "lisbon",
+      "start": "2027-04-17",
+      "end": "2027-04-18"
+    },
+    {
+      "id": "porto",
+      "mode": "open",
+      "place": "Porto",
+      "country": "Portugal",
+      "notes": "Maybe two nights on the way home"
+    }
+  ],
+  "open_questions": ["Exact apartment address"]
+}

@@ -1,0 +1,102 @@
+{
+  "_meta": {
+    "id": "yourname",
+    "name": "Your Name",
+    "version": "2.0",
+    "last_updated": "2026-01-01",
+    "sources": ["Where this profile's content came from"],
+    "notes": "Copy to profiles/<id>.json and fill in. Delete sections that do not apply. Reference places matter most: they are what the researchers calibrate against."
+  },
+
+  "identity": {
+    "travel_style": "How you like to explore (for example: unhurried wandering, structured sightseeing, activity-led)",
+    "shopping_mode": "How you shop (for example: hunter for specific finds, casual browser)",
+    "aesthetic": "The look and feel you are drawn to",
+    "price_positioning": "Your spending tier and what you will pay more for",
+    "cultural_sensibility": ["Influences that shape your taste"],
+    "values": ["What matters to you when choosing places"],
+    "behavioral_preferences": ["Repeated patterns in how you travel"]
+  },
+
+  "coffee": {
+    "tags": [],
+    "notes": "What you look for in a coffee shop.",
+    "positive_signals": [],
+    "negative_signals": [],
+    "reference_places": [{"name": "A coffee shop you love", "city": "City", "why": "What makes it yours"}]
+  },
+
+  "shopping": {
+    "tags": [],
+    "notes": "What you shop for and how.",
+    "vintage_preferences": {"eras": [], "categories": [], "curation_level": "", "price_tolerance": "", "sizing": ""},
+    "new_clothing_preferences": {"aesthetic": "", "price_range": "", "brands_liked": [], "values": ""},
+    "lifestyle_shops": {"notes": "", "categories": []},
+    "things_prefer_to_buy": [],
+    "positive_signals": [],
+    "negative_signals": [],
+    "reference_places": [{"name": "A shop you love", "city": "City", "why": "What makes it yours"}]
+  },
+
+  "food": {
+    "cuisine_ranked": ["Favorite cuisines in order"],
+    "dining_style": "How you like to eat out",
+    "budget": "moderate",
+    "reservation_tolerance": "easy-only",
+    "dietary_notes": "",
+    "drinks": {"cocktails": [], "notes": ""},
+    "positive_signals": [],
+    "negative_signals": [],
+    "reference_places": [{"name": "A restaurant you love", "city": "City", "why": "What makes it yours"}]
+  },
+
+  "books": {
+    "tags": [],
+    "notes": "What you look for in bookshops, and the languages you read.",
+    "positive_signals": [],
+    "negative_signals": [],
+    "reference_places": []
+  },
+
+  "music": {
+    "genres": [],
+    "notes": "How music shapes where you like to be."
+  },
+
+  "travel": {
+    "interests": ["Kinds of places and experiences you seek out"],
+    "avoid": ["Kinds of places you would rather skip, however famous"],
+    "preferred_neighborhoods": {
+      "description": "The kind of neighborhood you gravitate toward",
+      "examples": {"City": ["Neighborhoods you love there"]},
+      "pattern": "How to recognize your kind of neighborhood in a new city"
+    },
+    "pace_default": "medium"
+  },
+
+  "outdoors": {
+    "hiking": "Distance, difficulty, loops versus out-and-back, crowds",
+    "wildlife": "",
+    "notes": ""
+  },
+
+  "stay": {
+    "notes": "For trips of a week or more: what makes a place feel like home. Mornings, cooking versus eating out, exercise, how you work, how much unplanned time you want.",
+    "work": "If you work while traveling: hours, what you need from a work spot",
+    "regulars": ["The daily places you look for first (morning coffee, a market, a bar)"]
+  },
+
+  "context_signals": {
+    "description": "Qualities that make any place more or less appealing to you, whatever the category",
+    "strong_positive": [],
+    "strong_negative": []
+  },
+
+  "learned": [
+    {"date": "2026-01-01", "trip": "trip-slug", "change": "What was added, sharpened or retired, and the check-ins that prompted it"}
+  ],
+
+  "integrations": {
+    "notes": "Optional. Ids for outside tools (for example a Notion database of saved places). Kept local; never committed."
+  }
+}

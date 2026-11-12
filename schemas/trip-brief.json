@@ -1,0 +1,222 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Tripster trip brief",
+  "description": "trips/<slug>/brief.json. Everything Tripster knows about a trip before research. Unknowns go in open_questions, never in guesses.",
+  "type": "object",
+  "required": [
+    "slug",
+    "title",
+    "party",
+    "segments"
+  ],
+  "properties": {
+    "slug": {
+      "type": "string",
+      "description": "Folder name under trips/."
+    },
+    "title": {
+      "type": "string"
+    },
+    "party": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Short id used in every place's fit.for."
+          },
+          "name": {
+            "type": "string"
+          },
+          "profile": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Path to the profile file, or null when none exists yet."
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "holidays": {
+      "type": "array",
+      "description": "Public holidays and eves inside the trip that change what is open. The scout confirms and extends this.",
+      "items": {
+        "type": "object",
+        "required": [
+          "date",
+          "name"
+        ],
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "name": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "segments": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "mode",
+          "place"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Folder name under the trip."
+          },
+          "mode": {
+            "enum": [
+              "visit",
+              "stay",
+              "excursion",
+              "open"
+            ]
+          },
+          "place": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "country_code": {
+            "type": "string",
+            "description": "ISO 3166-1 alpha-2; narrows geocoding."
+          },
+          "start": {
+            "type": "string",
+            "format": "date",
+            "description": "Arrival date. Omit until known."
+          },
+          "end": {
+            "type": "string",
+            "format": "date",
+            "description": "Departure date. Omit until known."
+          },
+          "dates_status": {
+            "enum": [
+              "confirmed",
+              "likely",
+              "open"
+            ]
+          },
+          "parent": {
+            "type": "string",
+            "description": "For an excursion: the segment it leaves from and returns to."
+          },
+          "nights": {
+            "type": "integer",
+            "description": "For an excursion not yet dated."
+          },
+          "base": {
+            "type": "object",
+            "description": "Where the party sleeps. Walking times are measured from here.",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "address": {
+                "type": "string"
+              },
+              "lat": {
+                "type": "number"
+              },
+              "lng": {
+                "type": "number"
+              },
+              "status": {
+                "enum": [
+                  "confirmed",
+                  "tentative"
+                ]
+              }
+            }
+          },
+          "availability": {
+            "type": "object",
+            "description": "When the party is actually free. Drives outing cards and the rhythm in stay mode.",
+            "properties": {
+              "weekdays": {
+                "type": "string"
+              },
+              "evenings": {
+                "type": "string"
+              },
+              "weekends": {
+                "type": "string"
+              },
+              "notes": {
+                "type": "string"
+              }
+            }
+          },
+          "pace": {
+            "enum": [
+              "light",
+              "medium",
+              "full"
+            ]
+          },
+          "must_dos": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "properties": {
+        "budget": {
+          "type": "string"
+        },
+        "mobility": {
+          "type": "string"
+        },
+        "avoid": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "other": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}
