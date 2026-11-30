@@ -82,4 +82,4 @@ Use `thumburl` to download, `descriptionurl` as the source, `extmetadata.Artist`
  "status": "partial", "image": "optional image id"}
 ```
 
-Keep `days` to the real days of the segment. Lists: 3 to 6 places in each of `food`, `shopping` and `gifts`; 1 or 2 runs; 3 to 6 Steven picks; up to 4 shared picks. Omit a list rather than pad it, and say in the intro when a place is thin for something.
+Keep `days` to the real days of the segment, and keep runs out of them: `runs` are options a traveler can pick up on any morning, not slots in the plan. Lists: 3 to 6 places in each of `food`, `shopping` and `gifts`; 1 or 2 runs; 3 to 6 Steven picks; up to 4 shared picks. Omit a list rather than pad it, and say in the intro when a place is thin for something.

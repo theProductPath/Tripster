@@ -47,6 +47,7 @@ class Page:
         self.trip = Path(trip_dir)
         self.names = names            # party id -> display name
         self.home_base = home         # {name, lat, lng} or None
+        self.kicker = ""
 
     def where(self, c):
         r = c.get("route")
@@ -163,7 +164,7 @@ class Page:
                     runs.append(f'<li class="run"><div class="run-km"><b>{kmtxt}</b><span>km</span></div>'
                                 f'<div class="run-body"><h4>{e(r.get("title"))}</h4><dl>{rows}</dl>'
                                 f'<div class="pl-foot">{self.status(r.get("status"))}{self.links({"map": r.get("map")})}</div></div></li>')
-                parts.append(f'<div class="sub"><h3>Daily run</h3><ul class="runs">{"".join(runs)}</ul></div>')
+                parts.append(f'<div class="sub"><h3>Where to run</h3><p class=subnote>Options, not plans: the days above leave running to you.</p><ul class="runs">{"".join(runs)}</ul></div>')
             parts.append('</section>')
 
         st = c.get("steven") or {}
@@ -251,7 +252,7 @@ class Page:
                          f'<span class="card-kicker">{e(c.get("kicker"))}</span></span></a></li>')
         legend = "".join(f'<li>{self.status(k)}</li>' for k in STATUS)
         return (f'<section class="home" id="v-all" data-view="all" hidden><div class="col">'
-                f'<header class="home-head"><p class="kicker">Steven and MJ · December 2026 to January 2027</p>'
+                f'<header class="home-head"><p class="kicker">{e(self.kicker)}</p>'
                 f'<h1>{e(title)}</h1><p class="lede">{e(intro)}</p></header>'
                 f'{self.overview(cs)}<ul class="cards">{"".join(cards)}</ul>'
                 f'<div class="howto"><h3>How to read these</h3><p>Every place, time and price carries a marker for how well it is confirmed:</p>'
@@ -454,6 +455,7 @@ def main():
     ap.add_argument("--title", default="Trip Brochures")
     ap.add_argument("--intro", default="One brochure for each trip away from the apartment, written for your dates.")
     ap.add_argument("--home-name", help="label for the stay's base on the maps (default: the segment name)")
+    ap.add_argument("--kicker", help="line above the page title (default: the party's names)")
     ap.add_argument("--out")
     a = ap.parse_args()
 
@@ -501,6 +503,8 @@ def main():
             home = {"name": a.home_name or seg.get("name") or seg["id"], "lat": b["lat"], "lng": b["lng"]}
             break
     page = Page(trip, names, home)
+    who = list(names.values())
+    page.kicker = a.kicker or (" and ".join([", ".join(who[:-1]), who[-1]] if len(who) > 1 else who))
     body = [f'<nav class="topbar" aria-label="Brochures"><div class="topbar-in"><a href="#all">All</a>' +
             "".join(f'<a href="#{e(c["id"])}">{e(c["title"])}</a>' for c in cs) + '</div></nav>',
             page.home(cs, a.title, a.intro)]
