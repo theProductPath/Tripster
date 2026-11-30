@@ -27,3 +27,6 @@ examples/demo-trip/*/exports/
 **/.DS_Store
 **/.fuse_hidden*
 __pycache__/
+
+# Map outlines (Natural Earth via world-atlas), downloaded on first use
+data/

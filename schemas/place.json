@@ -3,47 +3,180 @@
   "title": "Tripster place",
   "description": "One candidate in a lane file (lanes/<lane>.json → places[]) and, after merge, in atlas.json. A place may be a venue, a recurring or dated event, an area, a route, or an excursion destination.",
   "type": "object",
-  "required": ["name", "lane", "kind", "address", "url", "fit", "verification"],
+  "required": [
+    "name",
+    "lane",
+    "kind",
+    "address",
+    "url",
+    "fit",
+    "verification"
+  ],
   "properties": {
-    "id": {"type": "string", "description": "Assigned by merge. Used in guides and the journal."},
-    "name": {"type": "string"},
-    "lane": {"type": "string"},
-    "also_in": {"type": "array", "items": {"type": "string"}, "description": "Other lanes that found the same place. Set by merge."},
-    "kind": {"enum": ["venue", "event", "area", "route", "destination"]},
-    "address": {"type": "string", "description": "Street address, or a locatable meeting point for an area, route or event."},
-    "neighborhood": {"type": "string"},
-    "city": {"type": "string"},
-    "lat": {"type": "number"},
-    "lng": {"type": "number"},
-    "geo_source": {"enum": ["official", "nominatim"], "description": "Where the coordinates came from. Never model memory."},
-    "url": {"type": "string", "description": "The place's own site or primary account."},
-    "maps_url": {"type": "string", "description": "Filled by merge when absent."},
-    "hours": {"type": "string", "description": "Regular hours and closed days, as found."},
-    "seasonal": {"type": "string", "description": "Anything specific to the trip dates: holiday closures, vacation shutdowns, seasonal pauses, event dates."},
+    "id": {
+      "type": "string",
+      "description": "Assigned by merge. Used in guides and the journal."
+    },
+    "name": {
+      "type": "string"
+    },
+    "lane": {
+      "type": "string"
+    },
+    "also_in": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Other lanes that found the same place. Set by merge."
+    },
+    "kind": {
+      "enum": [
+        "venue",
+        "event",
+        "area",
+        "route",
+        "destination"
+      ]
+    },
+    "address": {
+      "type": "string",
+      "description": "Street address, or a locatable meeting point for an area, route or event."
+    },
+    "neighborhood": {
+      "type": "string"
+    },
+    "city": {
+      "type": "string"
+    },
+    "lat": {
+      "type": "number"
+    },
+    "lng": {
+      "type": "number"
+    },
+    "geo_source": {
+      "enum": [
+        "official",
+        "nominatim"
+      ],
+      "description": "Where the coordinates came from. Never model memory."
+    },
+    "url": {
+      "type": "string",
+      "description": "The place's own site or primary account."
+    },
+    "maps_url": {
+      "type": "string",
+      "description": "Filled by merge when absent."
+    },
+    "hours": {
+      "type": "string",
+      "description": "Regular hours and closed days, as found."
+    },
+    "seasonal": {
+      "type": "string",
+      "description": "Anything specific to the trip dates: holiday closures, vacation shutdowns, seasonal pauses, event dates."
+    },
     "fit": {
       "type": "object",
-      "required": ["score", "reason", "for"],
+      "required": [
+        "score",
+        "reason",
+        "for"
+      ],
       "properties": {
-        "score": {"type": "number", "minimum": 0, "maximum": 1},
-        "reason": {"type": "string", "description": "Why it suits this traveler, in the terms of their profile."},
-        "for": {"type": "array", "items": {"type": "string"}, "description": "Party ids from the brief."}
+        "score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "reason": {
+          "type": "string",
+          "description": "Why it suits this traveler, in the terms of their profile."
+        },
+        "for": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Party ids from the brief."
+        }
       }
     },
-    "tags": {"type": "array", "items": {"type": "string"}},
-    "time_needed_min": {"type": "integer"},
-    "best_time": {"enum": ["morning", "midday", "afternoon", "evening", "night", "any"]},
-    "booking": {"enum": ["none", "recommended", "required"]},
-    "price": {"type": "string"},
-    "sources": {"type": "array", "items": {"type": "string"}, "description": "URLs the researcher read."},
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "time_needed_min": {
+      "type": "integer"
+    },
+    "best_time": {
+      "enum": [
+        "morning",
+        "midday",
+        "afternoon",
+        "evening",
+        "night",
+        "any"
+      ]
+    },
+    "booking": {
+      "enum": [
+        "none",
+        "recommended",
+        "required"
+      ]
+    },
+    "price": {
+      "type": "string"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "URLs the researcher read."
+    },
     "verification": {
       "type": "object",
-      "required": ["status"],
+      "required": [
+        "status"
+      ],
       "properties": {
-        "status": {"enum": ["unverified", "verified", "partial", "rejected"]},
-        "checked_on": {"type": "string", "format": "date"},
-        "evidence": {"type": "array", "items": {"type": "string"}},
-        "notes": {"type": "string"}
+        "status": {
+          "enum": [
+            "unverified",
+            "verified",
+            "partial",
+            "rejected"
+          ]
+        },
+        "checked_on": {
+          "type": "string",
+          "format": "date"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "notes": {
+          "type": "string"
+        }
       }
+    },
+    "notes": {
+      "type": "string",
+      "description": "Free text the guide will need that fits no other field: procedure, door-to-door timing, what to ask."
+    },
+    "excursion": {
+      "type": "object",
+      "description": "For kind 'destination': nights, door_to_door, modes, booking_lead, best_weekend, cautions, connectivity.",
+      "additionalProperties": true
     }
   }
 }

@@ -43,6 +43,8 @@ Each place needs: `name`, `lane`, `kind`, `address`, `neighborhood`, `city`, `ur
 - `fit.reason` says why this place suits this traveler, in the terms of their profile, not a generic description.
 - Do not supply coordinates from memory. Leave `lat` and `lng` out unless an official source states them.
 - Leave out chains and anything matching a profile's negative signals, however well reviewed.
+- Write only your own lane file. Other researchers run alongside you and may share a scratch folder: keep any helper script in a folder named for your lane, and never run or edit a file you did not create.
+- If a search or fetch allowance runs out, stop adding places you cannot ground. Record in `observations` what was not searched, and mark single-source entries in `verification.notes`.
 
 ## Return
 

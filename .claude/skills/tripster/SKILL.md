@@ -22,9 +22,11 @@ What each mode produces is specified in `docs/modes.md`. Read it before composin
 2. **Research and verification are separate passes.** A place is not schedulable until the verifier has checked it. Anything unverified that still appears in a guide is labelled as such.
 3. **Perishable facts come from fresh research, dated.** Hours, holiday closures, prices, timetables, entry rules, payment norms and safety advice are looked up for the trip's dates and cited with a link and a checked-on date. Model memory is a source of leads, never of facts.
 4. **Geography is computed.** Coordinates come from the geocoder or an official source; walking times come from `scripts/tripster.py`. Do not estimate either.
-5. **Tastes are never invented.** If a traveler has no profile, run the short interview in `profiles/README.md` or plan from the profiles that exist and say whose taste the plan reflects.
-6. **A long stay is not a long itinerary.** Do not produce timed day-by-day schedules for a `stay`. Pin only what is genuinely fixed and leave the rest as choices.
-7. **Ask before sending anything outside this folder** (calendar entries, Notion pages, published pages, map uploads).
+5. **Dietary rules are hard constraints.** A traveler's `food.dietary` applies to every meal, shared meals included; flag hidden ingredients rather than assume a dish is safe.
+6. **Tastes are never invented.** If a traveler has no profile, run the short interview in `profiles/README.md` or plan from the profiles that exist and say whose taste the plan reflects.
+7. **A long stay is not a long itinerary.** Do not produce timed day-by-day schedules for a `stay`. Pin only what is genuinely fixed and leave the rest as choices.
+8. **Ask before sending anything outside this folder** (calendar entries, Notion pages, published pages, map uploads).
+9. **Keep the decision register current.** `trips/<slug>/decisions.md` records what is fixed, what the travelers decided and what each choice could be swapped for, what the plan assumes on a researcher's recommendation without the travelers' confirmation, what is still open, and the booking deadlines. Update it whenever a decision is made or a finding changes an alternative. Never move an item from assumed to decided on your own.
 
 ## Stages
 
@@ -71,6 +73,14 @@ python3 scripts/tripster.py export trips/<slug>/<segment>
 ```
 
 Produces a KML file (one layer per lane, importable into Google My Maps) and a CSV. Offer the richer outputs and build them on request: a phone-first trip page with a map and check-ins, calendar entries for pinned items, a Notion copy.
+
+**Brochures** are a shareable page per segment for exploring and deciding before the trip: written to the party's dates, tailored to each traveler, with licensed photos. Research each into `trips/<slug>/brochures/<segment>/content.json` per `docs/brochure.md` (one agent per segment, in parallel), then render them all into one page:
+
+```
+python3 scripts/brochures.py trips/<slug> --title "<page name>"
+```
+
+This writes `brochures/site/index.html` and copies the photos to `brochures/site/img/`; publish the page with the photos as its supporting files.
 
 ### 7. Live and learn → `trips/<slug>/journal.jsonl`, profile proposals
 During and after the trip, record check-ins as one JSON object per line: `{"date", "place_id", "who", "rating": "loved|fine|skip", "note"}`. When asked what was learned, read the journal against the profiles and propose specific profile edits (new reference places, sharpened or retired signals). Apply them only after the traveler approves each one.

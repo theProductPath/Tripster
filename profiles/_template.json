@@ -43,7 +43,7 @@
     "dining_style": "How you like to eat out",
     "budget": "moderate",
     "reservation_tolerance": "easy-only",
-    "dietary_notes": "",
+    "dietary": {"rule": "What you cannot or will not eat, in plain words", "hard": false, "unknown": ""},
     "drinks": {"cocktails": [], "notes": ""},
     "positive_signals": [],
     "negative_signals": [],
